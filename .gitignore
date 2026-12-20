@@ -1,0 +1,23 @@
+# dependencias
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# prisma (cliente generado)
+/src/generated/
+
+# entorno: ningún .env se sube, salvo la plantilla sin valores
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# sistema
+.DS_Store
+Thumbs.db
+npm-debug.log*

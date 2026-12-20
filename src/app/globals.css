@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  /* Azul marino */
+  --color-navy-950: #081428;
+  --color-navy-900: #0d1c36;
+  --color-navy-800: #142646;
+  --color-navy-700: #1d3359;
+  --color-navy-600: #2c4677;
+
+  /* Dorado */
+  --color-gold-300: #e8cf8e;
+  --color-gold-400: #d4b062;
+  --color-gold-500: #c29a42;
+
+  /* Azul claro */
+  --color-celeste-200: #cfe6fa;
+  --color-celeste-300: #a5cdf2;
+  --color-celeste-400: #79b2e6;
+  --color-celeste-500: #4f93d4;
+
+  /* Panel (dashboard): azules pastel, blanco y gris oscuro */
+  --color-pastel-50: #f4f7fc;
+  --color-pastel-100: #e3ebf6;
+  --color-pastel-200: #cfdbed;
+  --color-pastel-300: #b3c6e3;
+  --color-pastel-500: #6a8cc0;
+  --color-marino-700: #1a3a72;
+  --color-marino-800: #10295a;
+  --color-marino-900: #0b2050;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-navy-950);
+  color: #c9d3e3;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip; /* los resplandores decorativos no deben crear scroll lateral */
+}
+
+::selection {
+  background: var(--color-gold-400);
+  color: var(--color-navy-950);
+}
+
+/* Acordeón del FAQ: oculta el marcador nativo de <summary> */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 7s ease-in-out 1.5s infinite;
+}
